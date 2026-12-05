@@ -1,0 +1,255 @@
+import { USCompetitorProfile } from '../types/atlas';
+
+export const US_COMPETITORS: USCompetitorProfile[] = [
+  {
+    id: 'openai',
+    nameKo: 'OpenAI',
+    nameEn: 'OpenAI',
+    domain: '범용 프론티어 LLM · 추론 · 영상(Sora) · 자율 에이전트',
+    accentHex: '#10B981',
+    flagshipStack: ['GPT-5 / o3 추론', 'ChatGPT', 'Sora 영상 생성', 'Operator / Deep Research'],
+    summaryBeginner: '생성형 AI 혁명을 연 미국 선두주자 OpenAI에 대해, 중국은 딥시크(추론·가성비), 바이트댄스(소비자 앱), 커링·비두(영상), 마누스(에이전트)가 영역별로 정면 포위전을 펼치고 있습니다.',
+    summaryExpert: '폐쇄형 고비용 프론티어 전략을 고수하는 OpenAI를 향해 중국 진영은 MIT 오픈웨이트 추론(DeepSeek-R1/V4, Kimi K3, GLM-5), 초저가 API, 그리고 상용 영상 모델(Kling $18B, Vidu, PixVerse)과 자율 에이전트(Manus 2.0)로 수익 모델 자체를 압박하고 있습니다.',
+    chinaThreatScore: 88,
+    matchups: [
+      {
+        dimension: '프론티어 추론 & 초저비용 모델',
+        usProduct: 'GPT-5 / o3 · o4-mini',
+        usStrength: '최상위 범용 추론 정확도 및 막대한 엔비디아 컴퓨팅 클러스터',
+        chinaChallengers: [
+          { companyId: 'deepseek', product: 'DeepSeek-R1 / V4', parityNote: '동급 추론 성능을 1/10 비용 오픈웨이트로 구현해 글로벌 판도 충격', edge: 'parity' },
+          { companyId: 'moonshot', product: 'Kimi K3 (2.8T · 1M)', parityNote: '초장문맥 추론 및 오픈웨이트 프론티어 최상위권', edge: 'parity' },
+          { companyId: 'zhipu', product: 'GLM-5 (2513.HK)', parityNote: '세계 최초 상장 프론티어 LLM, 기업용 MaaS·에이전트 강세', edge: 'us' },
+        ],
+      },
+      {
+        dimension: '소비자 AI 어시스턴트 (MAU/대중화)',
+        usProduct: 'ChatGPT',
+        usStrength: '글로벌 1위 AI 브랜드 및 수억 명 글로벌 유료 구독자',
+        chinaChallengers: [
+          { companyId: 'bytedance', product: '더우바오(Doubao) / Cici', parityNote: '중국 내 압도적 1위 MAU, 더우인·틱톡 유통 시너지', edge: 'parity' },
+          { companyId: 'tencent', product: '위챗 AI (DeepSeek + Yuanbao)', parityNote: '14억 MAU 위챗 채팅창 내부에 네이티브 에이전트 직접 통합', edge: 'china' },
+        ],
+      },
+      {
+        dimension: '영상 생성 AI (Text/Image-to-Video)',
+        usProduct: 'Sora',
+        usStrength: '물리 시뮬레이션 원천 연구 및 브랜드 파워',
+        chinaChallengers: [
+          { companyId: 'kuaishou', product: 'Kling AI 3.0 / 4.0 ($18B)', parityNote: 'ARR ~$500M 돌파, 글로벌 크리에이터 실전 사용량 및 가성비 우위', edge: 'china' },
+          { companyId: 'shengshu', product: 'Vidu (U-ViT)', parityNote: '캐릭터 일관성·레퍼런스 투 비디오 최정상급', edge: 'parity' },
+          { companyId: 'minimax', product: 'Hailuo AI', parityNote: '글로벌 바이럴 및 상업 영상 제작 생태계 급성장', edge: 'parity' },
+          { companyId: 'aisphere', product: 'PixVerse (1억+ 사용자)', parityNote: '초고속 생성 및 글로벌 대중 채택 1억 명 돌파', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '자율 범용 AI 에이전트',
+        usProduct: 'Operator / Deep Research',
+        usStrength: '브라우저·툴 통합 및 OpenAI 플랫폼 생태계',
+        chinaChallengers: [
+          { companyId: 'manus', product: 'Manus 2.0 / Cue', parityNote: '실전 멀티스텝 자율 작업으로 Meta가 $2B+ 인수를 시도했던 에이전트 선구자', edge: 'parity' },
+          { companyId: 'zhipu', product: 'AutoGLM', parityNote: '스마트폰 앱을 사람 대신 직접 조작하는 디바이스 에이전트', edge: 'parity' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'google',
+    nameKo: 'Google (DeepMind · Waymo)',
+    nameEn: 'Google / Alphabet',
+    domain: '클라우드 · 멀티모달(Gemini) · TPU · 자율주행(Waymo)',
+    accentHex: '#3B82F6',
+    flagshipStack: ['Gemini 멀티모달', 'Google Cloud & TPU', 'Waymo 로보택시', 'YouTube / Search'],
+    summaryBeginner: '검색·클라우드·칩(TPU)·자율주행(웨이모)까지 모두 가진 구글의 풀스택에 대해, 중국에서는 알리바바(클라우드·Qwen·T-Head)와 바이두(검색·아폴로 고·쿤룬신)가 쌍벽을 이루며 대항합니다.',
+    summaryExpert: '구글의 수직 통합 모델(Gemini+TPU+Waymo)은 중국에서 알리바바(Token Hub+Qwen4-Max+Zhenwu V900), 바이두(ERNIE+Kunlunxin+Apollo Go 2,000만 탑승), 스텝펀(멀티모달), 포니·위라이드·모멘타(자율주행)의 분업·연합 체제와 정면 충돌하고 있습니다.',
+    chinaThreatScore: 84,
+    matchups: [
+      {
+        dimension: '클라우드 + 자체 AI 칩 (TPU) 수직 통합',
+        usProduct: 'Google Cloud + TPU v6/v7',
+        usStrength: '자체 설계 ASIC TPU의 압도적 학습·추론 전력 효율',
+        chinaChallengers: [
+          { companyId: 'alibaba', product: 'Alibaba Cloud + Qwen4-Max', parityNote: '중국 1위 클라우드 + 2.4T MoE 오픈웨이트 시너지', edge: 'parity' },
+          { companyId: 'thead', product: '핑터우거 Zhenwu M890/V900', parityNote: '연매출 100억 위안 돌파, 2026.11 HKEX 상장 심사 통과', edge: 'us' },
+          { companyId: 'kunlunxin', product: '바이두 쿤룬신 P800 (3만장)', parityNote: '자체 XPU 3만 카드 클러스터에서 ERNIE·딥시크 구동', edge: 'us' },
+        ],
+      },
+      {
+        dimension: '자율주행 로보택시 상용화',
+        usProduct: 'Waymo One',
+        usStrength: '미국 주요 도시 무인 운행 안전성 및 기술 성숙도',
+        chinaChallengers: [
+          { companyId: 'baidu', product: '아폴로 고 (RT6 · 2,000만+ 탑승)', parityNote: '주간 30~35만 건 운행, RT6 초저원가로 단위 흑자 돌파 및 해외 진출', edge: 'china' },
+          { companyId: 'ponyai', product: 'Pony.ai Gen 7 (NASDAQ: PONY)', parityNote: 'BOM 원가 70% 절감 및 도요타 합작 양산', edge: 'parity' },
+          { companyId: 'weride', product: 'WeRide (WRD / 0800.HK)', parityNote: '세계 최다 국가 자율주행 면허 및 중동·유럽 상업 운행', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '네이티브 멀티모달 & 온디바이스 AI',
+        usProduct: 'Gemini / Gemma / Veo',
+        usStrength: '초장문맥 네이티브 멀티모달 및 안드로이드 생태계',
+        chinaChallengers: [
+          { companyId: 'stepfun', product: 'Step-3 / Step-Video / Audio', parityNote: '전 MSRA 장다신 주도 네이티브 멀티모달 + 중국 스마트폰/차량 탑재', edge: 'us' },
+          { companyId: 'modelbest', product: 'MiniCPM 온디바이스', parityNote: 'Gemma/Phi에 대항하는 초고밀도 엣지 오픈소스 모델', edge: 'parity' },
+          { companyId: 'bytedance', product: 'Seed Lab (우융후이 전 DeepMind VP)', parityNote: '구글 딥마인드 핵심 리더 직접 영입으로 기초연구 격차 축소', edge: 'us' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'anthropic',
+    nameKo: 'Anthropic (Claude)',
+    nameEn: 'Anthropic',
+    domain: '최상위 코딩 · 에이전트 · 기업용 장문맥 AI',
+    accentHex: '#F97316',
+    flagshipStack: ['Claude Opus / Sonnet', 'Claude Code', 'Computer Use / MCP', 'Enterprise AI'],
+    summaryBeginner: '개발자 코딩과 기업용 장문맥 분석에서 최강자인 Anthropic(Claude)에 맞서, 중국에서는 문샷(Kimi)·미니맥스(M2.x)·딥시크·즈푸AI가 극강의 가성비 코딩·에이전트 모델로 추격합니다.',
+    summaryExpert: 'Anthropic의 Claude Code·엔터프라이즈 코딩 패권은 중국에서 MiniMax M2.5/M2.7("바이브 코딩" 특화), DeepSeek-V4, Qwen3-Coder, Zhipu GLM-5, Kimi K3가 1/10 수준 토큰 가격과 오픈웨이트 배포로 강하게 도전 중입니다.',
+    chinaThreatScore: 81,
+    matchups: [
+      {
+        dimension: '소프트웨어 엔지니어링 & 바이브 코딩',
+        usProduct: 'Claude Sonnet / Opus + Claude Code',
+        usStrength: '복잡한 에이전트형 코딩 정확도 및 글로벌 개발자 충성도 1위',
+        chinaChallengers: [
+          { companyId: 'minimax', product: 'MiniMax M2.5 / M2.7 (0100.HK)', parityNote: '글로벌 개발자 API 및 바이브 코딩 시장에서 폭발적 채택', edge: 'us' },
+          { companyId: 'deepseek', product: 'DeepSeek-V3.2 / V4', parityNote: '초저비용 API + 로컬 호스팅 가능한 최상위 코딩 성능', edge: 'parity' },
+          { companyId: 'alibaba', product: 'Qwen3-Coder / Qwen4-Max', parityNote: '오픈소스 코딩 모델 글로벌 표준 지위', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '장문맥 분석 & 엔터프라이즈 AI',
+        usProduct: 'Claude Enterprise / Computer Use',
+        usStrength: '높은 안전성·신뢰도 및 서구 대기업 채택률',
+        chinaChallengers: [
+          { companyId: 'moonshot', product: 'Kimi K3 (1M 컨텍스트)', parityNote: '장문맥 처리 원조 강자, $50B 가치로 HKEX 상장 임박', edge: 'parity' },
+          { companyId: 'zhipu', product: 'GLM-5 / AutoGLM (2513.HK)', parityNote: '중국 공공·대기업 프라이빗 MaaS 점유율 최상위', edge: 'parity' },
+          { companyId: 'zero_one_ai', product: '01.AI Wance / TrueNorth', parityNote: '기업·소버린 맞춤형 엔터프라이즈 AI 에이전트 전환', edge: 'us' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'meta',
+    nameKo: 'Meta (Llama · 소셜 AI)',
+    nameEn: 'Meta Platforms',
+    domain: '오픈웨이트 LLM(Llama) · 소셜 AI 유통 · AR/VR',
+    accentHex: '#6366F1',
+    flagshipStack: ['Llama 오픈웨이트 시리즈', 'Meta AI (WhatsApp/Instagram)', 'Ray-Ban Meta / Orion'],
+    summaryBeginner: '오픈소스 AI의 제왕이었던 Meta Llama의 왕좌를 이제 중국의 알리바바(Qwen)와 딥시크가 추월했습니다. 소셜 AI 유통에서는 텐센트(위챗)와 바이트댄스(더우인)가 막강합니다.',
+    summaryExpert: 'Hugging Face 오픈소스 생태계 파생 모델 수에서 알리바바 Qwen이 Llama를 추월했고 DeepSeek-R1/V4·Kimi K3·GLM-5·MiniMax M1이 오픈웨이트 프론티어를 주도하면서 Meta의 오픈소스 우위가 흔들렸습니다. Meta는 2025년 말 Manus AI를 $2B+에 인수하려 했으나 중국 NDRC 불허로 무산됐습니다.',
+    chinaThreatScore: 93,
+    matchups: [
+      {
+        dimension: '글로벌 오픈웨이트 LLM 생태계 패권',
+        usProduct: 'Meta Llama 시리즈',
+        usStrength: '서구 개발자 생태계 및 막대한 인프라 투자',
+        chinaChallengers: [
+          { companyId: 'alibaba', product: 'Qwen3 / Qwen4 (Hugging Face 1위)', parityNote: '전 세계 오픈소스 파생 모델 수에서 Llama 추월', edge: 'china' },
+          { companyId: 'deepseek', product: 'DeepSeek-V3 / R1 / V4 (MIT)', parityNote: '완전 상업 허용 MIT 라이선스 + 추론 효율성 세계 최정상', edge: 'china' },
+          { companyId: 'ant_group', product: 'Ant Ling-2.5-1T / Ring-2.5-1T', parityNote: '1조 파라미터급 오픈소스 MoE 추론 모델 공개', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '슈퍼앱 소셜 AI 유통 & 에이전트',
+        usProduct: 'Meta AI (WhatsApp / IG)',
+        usStrength: '글로벌 30억+ 소셜 사용자 네트워크',
+        chinaChallengers: [
+          { companyId: 'tencent', product: '위챗 AI + 미니프로그램 에이전트', parityNote: '결제·배달·로보택시 호출까지 채팅창 내에서 완결되는 슈퍼앱 생태계', edge: 'china' },
+          { companyId: 'bytedance', product: '더우바오 / 지멍 / 틱톡 생태계', parityNote: '숏폼 크리에이티브와 AI 챗봇의 최강 결합', edge: 'parity' },
+          { companyId: 'manus', product: 'Manus AI (Meta 인수 불발)', parityNote: 'Meta가 $2B+로 사려다 NDRC 제동으로 독자 성장한 에이전트', edge: 'parity' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'nvidia',
+    nameKo: 'NVIDIA (+ AMD / TSMC)',
+    nameEn: 'NVIDIA',
+    domain: 'AI 데이터센터 GPU · CUDA · 자율주행 칩 · 파운드리',
+    accentHex: '#84CC16',
+    flagshipStack: ['H100 / B200 / GB200 NVL72', 'CUDA 소프트웨어 해자', 'DRIVE Thor / Isaac', 'TSMC 첨단 EUV + HBM3E'],
+    summaryBeginner: 'AI 시대의 절대 제왕 엔비디아는 미국 수출 통제로 중국 진출이 막혔지만, 그 빈자리를 화웨이(승텅·CloudMatrix), 캠브리콘, GPU 4소룡(전원 상장), SMIC·CXMT가 총력전으로 메우고 있습니다.',
+    summaryExpert: '단일 다이 공정(SMIC DUV 7nm/5nm급 vs TSMC EUV 3nm/2nm)과 CUDA 생태계에서는 여전히 미국·대만이 앞서지만, 화웨이는 384칩 광연결 CloudMatrix 384와 8,192칩 Atlas 950("칩 인해전술")으로 격차를 좁히고 있으며, 2025~2026년 무어스레드·메타엑스·비렌·엔플레임·CXMT가 모두 상장하며 국산 자본·공급망이 폭발했습니다.',
+    chinaThreatScore: 74,
+    matchups: [
+      {
+        dimension: '데이터센터 AI 칩 & 랙 슈퍼클러스터',
+        usProduct: 'B200 / GB200 NVL72',
+        usStrength: 'TSMC 4nm/3nm 공정 + SK하이닉스 HBM3E + NVLink 초고대역폭',
+        chinaChallengers: [
+          { companyId: 'hisilicon', product: 'Ascend 910C/950 · CloudMatrix 384', parityNote: '384칩 광연결 슈퍼노드로 단일 칩 열세를 시스템 규모로 정면 돌파', edge: 'us' },
+          { companyId: 'cambricon', product: 'Siyuan 590 / 690 (688256.SS)', parityNote: '바이트댄스 등 대규모 채택으로 2025 흑자 전환, 시총 $80B~100B+', edge: 'us' },
+          { companyId: 'thead', product: '핑터우거 Zhenwu M890 / V900', parityNote: '216GB 메모리·ICN 스위치 기반 알리바바 클라우드 초거대 클러스터', edge: 'us' },
+        ],
+      },
+      {
+        dimension: '범용 GPGPU & CUDA 호환 생태계',
+        usProduct: 'CUDA + GeForce / Hopper',
+        usStrength: '20년 축적된 글로벌 AI 개발자 소프트웨어 표준',
+        chinaChallengers: [
+          { companyId: 'moore_threads', product: 'MTT S5000 + MUSA (688795.SH)', parityNote: '전 엔비디아 차이나 총괄 주도, 2025.12 과창판 상장(+468%)', edge: 'us' },
+          { companyId: 'metax', product: 'XiYun C500 / C600 (688802.SH)', parityNote: '전 AMD 핵심팀, 2025.12 상장(+693%), 국산 공정+HBM3e 대응', edge: 'us' },
+          { companyId: 'enflame', product: 'CloudBlazer (688801.SS)', parityNote: '텐센트 최대주주(17~20%), 2026.09 상장으로 GPU 4소룡 전원 상장', edge: 'us' },
+          { companyId: 'infinigence', product: 'Infinigence 이기종 오케스트레이션', parityNote: '파편화된 국산 칩 10여 종을 하나로 묶는 SW 접착제($2.1B)', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '자율주행 SoC & 엣지 피지컬 AI 칩',
+        usProduct: 'NVIDIA DRIVE Orin / Thor',
+        usStrength: '글로벌 프리미엄 완성차 표준 고연산 SoC',
+        chinaChallengers: [
+          { companyId: 'horizon', product: 'Journey 6 (09660.HK)', parityNote: 'BYD 천신의 눈·폭스바겐 합작 수백만 대 양산으로 중국 1위', edge: 'china' },
+          { companyId: 'black_sesame', product: 'Huashan A2000 (02533.HK)', parityNote: 'VLA 자율주행·로봇 겸용 고연산 SoC', edge: 'parity' },
+          { companyId: 'nio', product: '자체 5nm Shenji NX9031 (및 샤오펑 튜링)', parityNote: '중국 전기차 OEM의 직접 자체 5nm 칩 양산 탈엔비디아 가속', edge: 'parity' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tesla',
+    nameKo: 'Tesla (+ Figure AI · Boston Dynamics)',
+    nameEn: 'Tesla & US Physical AI',
+    domain: '휴머노이드(Optimus) · 자율주행(FSD) · 스마트 EV',
+    accentHex: '#EF4444',
+    flagshipStack: ['Optimus 휴머노이드', 'FSD 엔드투엔드 자율주행', 'Tesla EV / xAI 시너지', 'Figure AI / Boston Dynamics'],
+    summaryBeginner: '피지컬 AI는 중국이 미국과 가장 대등하거나 양산 속도·공급망에서 오히려 앞서는 전선입니다. BYD·샤오펑·화웨이 인왕이 FSD에, 유니트리·애지봇·유비테크·갤봇이 옵티머스에 총공세를 펼칩니다.',
+    summaryExpert: '중국은 전기차 부품(모터·감속기·배터리·라이다·센서)과 휴머노이드 부품이 60~85% 겹치는 압도적 제조 공급망 위에 VLA 파운데이션 모델(AgiBot GO-2, Galbot GraspVLA, X-Square WALL, Li Auto MindVLA)을 얹어 양산 단가와 현장 배치 속도에서 미국을 강하게 추월 시도 중입니다.',
+    chinaThreatScore: 95,
+    matchups: [
+      {
+        dimension: '휴머노이드 양산 · 단가 파괴 · 공장 배치',
+        usProduct: 'Tesla Optimus / Figure 02 / Atlas',
+        usStrength: 'AI 두뇌 통합력 및 글로벌 브랜드·자본력',
+        chinaChallengers: [
+          { companyId: 'unitree', product: 'G1 ($13.5k) / R1 ($4.9k) (688836.SS)', parityNote: '2025년 5,500대+ 출하, 2026.08 STAR 상장, 딥시크 지분 결합', edge: 'china' },
+          { companyId: 'agibot', product: 'Expedition A2 / GO-2 ($9B)', parityNote: '누적 2만 대 생산 돌파, H1 2026 매출 ~20억 위안, 오픈소스 VLA', edge: 'china' },
+          { companyId: 'ubtech', product: 'Walker S2 (9880.HK)', parityNote: '세계 최초 3분 자율 배터리 교체, BYD·지리·니오 공장 실전 배치', edge: 'parity' },
+          { companyId: 'galbot', product: 'Galbot G1 / GraspVLA ($3B~4B)', parityNote: '무인 약국·리테일 24시간 상용 운영, CATL·국가AI기금 지원', edge: 'parity' },
+          { companyId: 'xpeng_robotics', product: 'XPeng IRON ($6.3B 분사)', parityNote: '자체 튜링 AI 칩 공유, 테슬라 옵티머스 가장 직접적 복제·대응', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '양산차 자율주행 (FSD vs 도심 NOA · VLA)',
+        usProduct: 'Tesla FSD (End-to-End)',
+        usStrength: '북미 수백만 대 플릿 데이터 및 순수 비전 원가 효율',
+        chinaChallengers: [
+          { companyId: 'huawei_yinwang', product: '화웨이 인왕 Qiankun ADS 4.0', parityNote: '25개+ 자동차 브랜드 탑재, 중국 내 도심 NOA 실전 성능 최상위', edge: 'china' },
+          { companyId: 'byd', product: 'BYD 천신의 눈 (God’s Eye)', parityNote: '저가형 대중 전기차까지 자율주행 기본화로 글로벌 최다 데이터 축적', edge: 'china' },
+          { companyId: 'momenta', product: 'Momenta Mpilot (6880.HK · $9B)', parityNote: '벤츠·도요타·BYD·SAIC 글로벌 완성차 연합 채택', edge: 'parity' },
+          { companyId: 'xpeng', product: 'XPeng XNGP + VLA / Li Auto MindVLA', parityNote: '자체 칩·VLA 통합 아키텍처로 FSD 중국 진출 정면 방어', edge: 'parity' },
+        ],
+      },
+      {
+        dimension: '핵심 센서(라이다) · 드론 · BCI',
+        usProduct: 'Neuralink / Skydio / Luminar',
+        usStrength: '침습형 BCI 원천 기술 및 방산 드론',
+        chinaChallengers: [
+          { companyId: 'dji', product: 'DJI 드론 (세계 70%+) & ROMO', parityNote: '압도적 글로벌 상업 드론 독점 및 가정 로봇 확장', edge: 'china' },
+          { companyId: 'hesai', product: '허사이 & 로보센스 (세계 라이다 1·2위)', parityNote: '자율주행·휴머노이드용 라이다 글로벌 압도적 점유율', edge: 'china' },
+          { companyId: 'brainco', product: 'BrainCo 비침습 BCI ($1.3B+)', parityNote: '수술 없는 뇌파 의수 상용화, 항저우 6소룡 HKEX IPO 추진', edge: 'parity' },
+        ],
+      },
+    ],
+  },
+];
