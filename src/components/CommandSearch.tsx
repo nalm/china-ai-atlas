@@ -79,25 +79,25 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/45 px-4 pt-16 backdrop-blur-sm dark:bg-black/75"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0B1120] shadow-2xl shadow-black/70"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700/90 dark:bg-[#0B1120] dark:shadow-black/70"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-800 px-5 py-4">
-          <Search className="h-5 w-5 text-cyan-400" />
+        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+          <Search className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="기업명(딥시크, 유니트리), 티커(2513.HK), 제품(Qwen), 인물(량원펑), 대학(칭화대)..."
-            className="w-full bg-transparent text-base text-white placeholder-slate-400 outline-none"
+            className="w-full bg-transparent text-base text-slate-900 placeholder-slate-400 outline-none dark:text-white"
           />
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -105,14 +105,14 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
 
         <div className="max-h-[68vh] overflow-y-auto p-3.5">
           {results.companies.length === 0 && results.people.length === 0 ? (
-            <div className="py-12 text-center text-sm text-slate-300">
+            <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-300">
               검색 결과가 없습니다. 다른 키워드(예: 항저우, 6소룡, 칭화, 화웨이, VLA)를 입력해 보세요.
             </div>
           ) : (
             <div className="space-y-4">
               {results.companies.length > 0 && (
                 <div>
-                  <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     기업 · 계열사 ({results.companies.length})
                   </div>
                   <div className="space-y-1">
@@ -125,20 +125,20 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
                             onSelectCompany(c.id);
                             onClose();
                           }}
-                          className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-800/80"
+                          className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800/80"
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <Building2 className={`h-4 w-4 shrink-0 ${sm.textClass}`} />
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="truncate text-sm font-bold text-white">
+                                <span className="truncate text-sm font-bold text-slate-900 dark:text-white">
                                   {c.nameKo}
                                 </span>
-                                <span className="font-mono text-xs text-slate-400">
+                                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                                   {c.nameEn}
                                 </span>
                               </div>
-                              <p className="truncate text-xs text-slate-300">
+                              <p className="truncate text-xs text-slate-600 dark:text-slate-300">
                                 {c.subSector} · {c.hqCity}
                               </p>
                             </div>
@@ -149,7 +149,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
                             >
                               {sm.shortKo}
                             </span>
-                            <ArrowRight className="h-4 w-4 text-slate-500" />
+                            <ArrowRight className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                           </div>
                         </button>
                       );
@@ -160,7 +160,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
 
               {results.people.length > 0 && (
                 <div>
-                  <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <div className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     핵심 인물 ({results.people.length})
                   </div>
                   <div className="space-y-1">
@@ -171,19 +171,25 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
                           onSelectPerson(p.id);
                           onClose();
                         }}
-                        className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-800/80"
+                        className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800/80"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <User className="h-4 w-4 shrink-0 text-amber-400" />
+                          <User className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-bold text-white">{p.nameKo}</span>
-                              <span className="text-xs text-slate-400">{p.nameZh}</span>
+                              <span className="text-sm font-bold text-slate-900 dark:text-white">
+                                {p.nameKo}
+                              </span>
+                              <span className="text-xs text-slate-500 dark:text-slate-400">
+                                {p.nameZh}
+                              </span>
                             </div>
-                            <p className="truncate text-xs text-slate-300">{p.role}</p>
+                            <p className="truncate text-xs text-slate-600 dark:text-slate-300">
+                              {p.role}
+                            </p>
                           </div>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
                       </button>
                     ))}
                   </div>

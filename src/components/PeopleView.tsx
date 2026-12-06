@@ -78,13 +78,13 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
       {/* Filter Dashboard */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* University Clusters */}
-        <div className="rounded-2xl border border-slate-800/90 bg-[#0B1120] p-5 lg:col-span-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6 dark:border-slate-800/90 dark:bg-[#0B1120]">
           <div className="mb-3.5 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-300">
+            <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">
               <GraduationCap className="h-4 w-4" />
               출신 대학 클러스터 (학벌 계보)
             </h2>
-            <span className="font-mono text-xs text-slate-400">클릭 시 필터링</span>
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">클릭 시 필터링</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {uniStats.map((u) => {
@@ -95,12 +95,12 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                   onClick={() => setSelectedUni(active ? null : u.name)}
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition ${
                     active
-                      ? 'border-violet-400/60 bg-violet-500/20 font-bold text-violet-100'
-                      : 'border-slate-800 bg-slate-900/80 text-slate-200 hover:border-violet-500/40 hover:text-white'
+                      ? 'border-violet-400 bg-violet-50 font-bold text-violet-900 dark:border-violet-400/60 dark:bg-violet-500/20 dark:text-violet-100'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-violet-300 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-violet-500/40 dark:hover:text-white'
                   }`}
                 >
                   <span>{u.name}</span>
-                  <span className="rounded bg-slate-950/70 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+                  <span className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-violet-700 ring-1 ring-slate-200 dark:bg-slate-950/70 dark:text-violet-300 dark:ring-0">
                     {u.count}
                   </span>
                 </button>
@@ -110,13 +110,13 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
         </div>
 
         {/* Corporate Mafias */}
-        <div className="rounded-2xl border border-slate-800/90 bg-[#0B1120] p-5 lg:col-span-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-6 dark:border-slate-800/90 dark:bg-[#0B1120]">
           <div className="mb-3.5 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-300">
+            <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
               <Briefcase className="h-4 w-4" />
               기업 사관학교 (전직 인맥 · Mafia)
             </h2>
-            <span className="font-mono text-xs text-slate-400">중복 조합 가능</span>
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">중복 조합 가능</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {CORPORATE_MAFIAS.map((m) => {
@@ -128,12 +128,12 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                   onClick={() => setSelectedMafia(active ? null : m)}
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition ${
                     active
-                      ? 'border-amber-400/60 bg-amber-500/20 font-bold text-amber-100'
-                      : 'border-slate-800 bg-slate-900/80 text-slate-200 hover:border-amber-500/40 hover:text-white'
+                      ? 'border-amber-400 bg-amber-50 font-bold text-amber-900 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-100'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-amber-500/40 dark:hover:text-white'
                   }`}
                 >
                   <span>{m}</span>
-                  <span className="rounded bg-slate-950/70 px-1.5 py-0.5 font-mono text-xs text-amber-300">
+                  <span className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-amber-700 ring-1 ring-slate-200 dark:bg-slate-950/70 dark:text-amber-300 dark:ring-0">
                     {count}
                   </span>
                 </button>
@@ -144,19 +144,20 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
       </div>
 
       {/* Search & Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#0B1120] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs dark:border-slate-800/80 dark:bg-[#0B1120]">
         <div className="relative flex-1 sm:max-w-md">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="인물명, 대학(스탠퍼드, CMU, KAIST), 전직(OpenAI, MSRA)..."
-            className="w-full rounded-lg border border-slate-700/90 bg-slate-950/90 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-400 outline-none focus:border-cyan-500/60"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-cyan-500 focus:bg-white dark:border-slate-700/90 dark:bg-slate-950/90 dark:text-white dark:focus:border-cyan-500/60"
           />
         </div>
-        <div className="flex items-center gap-3 text-sm text-slate-300">
+        <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
           <span>
-            표시 인물: <strong className="font-mono text-cyan-300">{filtered.length}</strong> /{' '}
+            표시 인물:{' '}
+            <strong className="font-mono text-cyan-700 dark:text-cyan-300">{filtered.length}</strong> /{' '}
             {PEOPLE.length}명
           </span>
           {(selectedUni || selectedMafia || query) && (
@@ -166,7 +167,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                 setSelectedMafia(null);
                 setQuery('');
               }}
-              className="flex items-center gap-1 font-medium text-amber-300 hover:underline"
+              className="flex items-center gap-1 font-semibold text-amber-700 hover:underline dark:text-amber-300"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               초기화
@@ -184,18 +185,22 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
             <div
               key={person.id}
               onClick={() => onSelectPerson(person.id)}
-              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0B1120] p-5 transition hover:-translate-y-0.5 hover:border-cyan-500/50 hover:bg-[#10192F]"
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md dark:border-slate-800/90 dark:bg-[#0B1120] dark:hover:border-cyan-500/50 dark:hover:bg-[#10192F]"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-lg font-bold text-white group-hover:text-cyan-200">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-200">
                         {person.nameKo}
                       </h3>
-                      <span className="text-xs text-slate-400">{person.nameZh}</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        {person.nameZh}
+                      </span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-cyan-300">{person.role}</p>
+                    <p className="mt-1 text-sm font-semibold text-cyan-700 dark:text-cyan-300">
+                      {person.role}
+                    </p>
                   </div>
                   {company && sm && (
                     <button
@@ -203,7 +208,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                         e.stopPropagation();
                         onSelectCompany(company.id);
                       }}
-                      className={`flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:brightness-125 ${sm.bgClass} ${sm.textClass} ${sm.borderClass}`}
+                      className={`flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:brightness-95 dark:hover:brightness-125 ${sm.bgClass} ${sm.textClass} ${sm.borderClass}`}
                     >
                       <Building2 className="h-3.5 w-3.5" />
                       {company.nameKo.split(' ')[0]}
@@ -212,14 +217,14 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                 </div>
 
                 {/* Education & Career Compact Timeline */}
-                <div className="mt-3.5 space-y-2.5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5 text-sm">
+                <div className="mt-3.5 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm dark:border-slate-800/80 dark:bg-slate-950/60">
                   <div className="flex items-start gap-2.5">
-                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" />
-                    <div className="space-y-1 text-[13.5px] text-slate-100">
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
+                    <div className="space-y-1 text-[13.5px] text-slate-800 dark:text-slate-100">
                       {person.education.map((edu, i) => (
                         <div key={i} className="leading-snug">
                           <span className="font-semibold">{edu.school}</span>{' '}
-                          <span className="text-slate-300">
+                          <span className="text-slate-600 dark:text-slate-300">
                             {edu.degree}
                             {edu.major ? ` (${edu.major})` : ''}
                           </span>
@@ -227,29 +232,31 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                       ))}
                     </div>
                   </div>
-                  <div className="flex items-start gap-2.5 border-t border-slate-800/70 pt-2.5">
-                    <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                    <div className="space-y-1 text-[13px] text-slate-200">
+                  <div className="flex items-start gap-2.5 border-t border-slate-200 pt-2.5 dark:border-slate-800/70">
+                    <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                    <div className="space-y-1 text-[13px] text-slate-700 dark:text-slate-200">
                       {person.career.slice(0, density === 'expert' ? 4 : 2).map((car, i) => (
                         <div key={i} className="leading-snug">
-                          <span className="font-semibold text-white">{car.org}</span> —{' '}
-                          <span className="text-slate-300">{car.role}</span>
+                          <span className="font-semibold text-slate-900 dark:text-white">
+                            {car.org}
+                          </span>{' '}
+                          — <span className="text-slate-600 dark:text-slate-300">{car.role}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-3.5 text-sm leading-relaxed text-slate-200">
+                <p className="mt-3.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                   {density === 'beginner' ? person.highlightBeginner : person.highlightExpert}
                 </p>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3">
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200 pt-3 dark:border-slate-800/80">
                 {person.almaMaterClusters.map((u) => (
                   <span
                     key={u}
-                    className="rounded bg-violet-500/15 px-2 py-0.5 text-xs font-medium text-violet-200"
+                    className="rounded bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-800 ring-1 ring-violet-200/80 dark:bg-violet-500/15 dark:text-violet-200 dark:ring-0"
                   >
                     {u}
                   </span>
@@ -257,7 +264,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
                 {person.corporateMafias.map((m) => (
                   <span
                     key={m}
-                    className="rounded bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-200"
+                    className="rounded bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-200 dark:ring-0"
                   >
                     {m}
                   </span>

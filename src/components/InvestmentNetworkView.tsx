@@ -6,20 +6,21 @@ import {
   INVESTOR_BY_ID,
   INVESTOR_ENTITIES,
 } from '../data';
-import { DensityMode, SECTOR_META, SectorId } from '../types/atlas';
+import { DensityMode, SECTOR_META, SectorId, ThemeMode } from '../types/atlas';
 
 interface InvestmentNetworkViewProps {
   density: DensityMode;
+  theme: ThemeMode;
   onSelectCompany: (id: string) => void;
 }
 
 const INVESTOR_CAT_COLOR: Record<string, string> = {
-  bigtech: '#06B6D4',
-  oem: '#10B981',
-  state: '#F43F5E',
-  ai_startup: '#8B5CF6',
-  global: '#F59E0B',
-  vc: '#94A3B8',
+  bigtech: '#0891B2',
+  oem: '#059669',
+  state: '#E11D48',
+  ai_startup: '#7C3AED',
+  global: '#D97706',
+  vc: '#64748B',
 };
 
 const KEY_INSIGHTS = [
@@ -51,8 +52,10 @@ const KEY_INSIGHTS = [
 
 export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
   density,
+  theme,
   onSelectCompany,
 }) => {
+  const isDark = theme === 'dark';
   const [subMode, setSubMode] = useState<'graph' | 'matrix'>('graph');
   const [selectedInvestorId, setSelectedInvestorId] = useState<string | null>(null);
   const [selectedTargetId, setSelectedTargetId] = useState<string | null>(null);
@@ -138,15 +141,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Bar Controls */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-[#0B1120] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800/90 dark:bg-[#0B1120]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center rounded-lg border border-slate-700/80 bg-slate-950 p-1">
+          <div className="flex items-center rounded-lg border border-slate-300 bg-slate-100 p-1 dark:border-slate-700/80 dark:bg-slate-950">
             <button
               onClick={() => setSubMode('graph')}
               className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold transition ${
                 subMode === 'graph'
-                  ? 'bg-cyan-500/20 text-cyan-200'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-white text-cyan-800 shadow-xs dark:bg-cyan-500/20 dark:text-cyan-200'
+                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               <Network className="h-4 w-4" />
@@ -156,8 +159,8 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
               onClick={() => setSubMode('matrix')}
               className={`flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold transition ${
                 subMode === 'matrix'
-                  ? 'bg-cyan-500/20 text-cyan-200'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-white text-cyan-800 shadow-xs dark:bg-cyan-500/20 dark:text-cyan-200'
+                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               <Grid className="h-4 w-4" />
@@ -174,8 +177,8 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                     onClick={() => setSectorFilter(sec)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                       sectorFilter === sec
-                        ? 'border-cyan-500/50 bg-cyan-500/18 text-cyan-200'
-                        : 'border-slate-800 bg-slate-900 text-slate-300 hover:text-white'
+                        ? 'border-cyan-500 bg-cyan-50 text-cyan-800 dark:border-cyan-500/50 dark:bg-cyan-500/18 dark:text-cyan-200'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white'
                     }`}
                   >
                     {sec === 'all' ? '전체 피투자사' : SECTOR_META[sec].shortKo}
@@ -194,14 +197,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                 setSelectedTargetId(null);
                 setSectorFilter('all');
               }}
-              className="flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/12 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20"
+              className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/12 dark:text-amber-200 dark:hover:bg-amber-500/20"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               선택 초기화
             </button>
           )}
-          <span className="font-mono text-sm text-slate-300">
-            활성 투자 연결: <strong className="text-cyan-300">{visibleEdges.length}건</strong>
+          <span className="font-mono text-sm text-slate-600 dark:text-slate-300">
+            활성 투자 연결:{' '}
+            <strong className="text-cyan-700 dark:text-cyan-300">{visibleEdges.length}건</strong>
           </span>
         </div>
       </div>
@@ -210,15 +214,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
       {subMode === 'graph' ? (
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
           {/* Interactive SVG Bipartite Flow Network */}
-          <div className="overflow-hidden rounded-2xl border border-slate-800/90 bg-[#070C17] p-4 xl:col-span-8">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-300">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-xs xl:col-span-8 dark:border-slate-800/90 dark:bg-[#070C17]">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600 dark:text-slate-300">
               <span>
-                좌측 <strong className="text-cyan-300">투자 주체(빅테크·완성차·국유기금)</strong> → 우측{' '}
-                <strong className="text-amber-300">피투자 AI 기업</strong> (클릭: 집중 필터 · 더블클릭: 상세 도시에)
+                좌측 <strong className="text-cyan-700 dark:text-cyan-300">투자 주체(빅테크·완성차·국유기금)</strong> → 우측{' '}
+                <strong className="text-amber-700 dark:text-amber-300">피투자 AI 기업</strong> (클릭: 집중 필터 · 더블클릭: 상세 도시에)
               </span>
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-0.5 w-4 bg-cyan-400" /> 리드/핵심
+                  <span className="h-0.5 w-4 bg-cyan-600 dark:bg-cyan-400" /> 리드/핵심
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="h-0.5 w-4 border-t border-dashed border-slate-400" /> 매각/배당
@@ -226,7 +230,7 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
               </div>
             </div>
 
-            <div className="max-h-[760px] overflow-auto rounded-xl border border-slate-800/70 bg-[#050911]">
+            <div className="max-h-[760px] overflow-auto rounded-xl border border-slate-200 bg-slate-50/80 dark:border-slate-800/70 dark:bg-[#050911]">
               <svg
                 viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
                 className="h-auto w-full min-w-[820px]"
@@ -259,13 +263,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                       stroke={color}
                       strokeWidth={
                         hoveredNode && isHighlighted
-                          ? 2.6
+                          ? 2.8
                           : edge.relationshipType === 'lead'
                           ? 1.9
-                          : 1.25
+                          : 1.3
                       }
                       strokeDasharray={edge.relationshipType === 'divested' ? '5 4' : undefined}
-                      opacity={hoveredNode ? (isHighlighted ? 0.94 : 0.08) : 0.42}
+                      opacity={
+                        hoveredNode ? (isHighlighted ? 0.92 : 0.08) : isDark ? 0.42 : 0.48
+                      }
                       className="transition-opacity duration-150"
                     />
                   );
@@ -283,6 +289,14 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                         (e) => e.investorId === node.id && e.targetCompanyId === hoveredNode.id,
                       ));
 
+                  const labelFill = isDark
+                    ? isFocused
+                      ? '#FFFFFF'
+                      : '#E2E8F0'
+                    : isFocused
+                    ? '#020617'
+                    : '#1E293B';
+
                   return (
                     <g
                       key={node.id}
@@ -299,17 +313,17 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                       <circle
                         r={Math.min(14, 7 + node.degree * 0.45)}
                         fill={color}
-                        fillOpacity={isFocused ? 0.95 : 0.3}
+                        fillOpacity={isFocused ? 0.95 : isDark ? 0.3 : 0.22}
                         stroke={color}
-                        strokeWidth={isFocused ? 2.6 : 1.6}
+                        strokeWidth={isFocused ? 2.6 : 1.8}
                       />
                       <text
                         x={-20}
                         y={5}
                         textAnchor="end"
-                        fill={isFocused ? '#FFFFFF' : '#E2E8F0'}
+                        fill={labelFill}
                         fontSize={13.5}
-                        fontWeight={isFocused ? 700 : 600}
+                        fontWeight={isFocused ? 800 : 600}
                       >
                         {node.entity?.nameKo ?? node.id} ({node.degree})
                       </text>
@@ -329,6 +343,14 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                         (e) => e.targetCompanyId === node.id && e.investorId === hoveredNode.id,
                       ));
 
+                  const labelFill = isDark
+                    ? isFocused
+                      ? '#FFFFFF'
+                      : '#F1F5F9'
+                    : isFocused
+                    ? '#020617'
+                    : '#0F172A';
+
                   return (
                     <g
                       key={node.id}
@@ -346,15 +368,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                       <circle
                         r={Math.min(11, 5 + node.degree * 0.7)}
                         fill={color}
-                        fillOpacity={isFocused ? 0.95 : 0.38}
+                        fillOpacity={isFocused ? 0.95 : isDark ? 0.38 : 0.28}
                         stroke={color}
-                        strokeWidth={isFocused ? 2.6 : 1.5}
+                        strokeWidth={isFocused ? 2.6 : 1.7}
                       />
                       <text
                         x={18}
                         y={5}
                         textAnchor="start"
-                        fill={isFocused ? '#FFFFFF' : '#F1F5F9'}
+                        fill={labelFill}
                         fontSize={13.5}
                         fontWeight={node.degree >= 3 || isFocused ? 700 : 500}
                       >
@@ -369,8 +391,8 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
           </div>
 
           {/* Right Live Inspector Panel */}
-          <div className="flex flex-col rounded-2xl border border-slate-800/90 bg-[#0B1120] p-5 xl:col-span-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-4 dark:border-slate-800/90 dark:bg-[#0B1120]">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
               {hoveredNode
                 ? hoveredNode.side === 'investor'
                   ? `투자자 포커스: ${INVESTOR_BY_ID[hoveredNode.id]?.nameKo}`
@@ -383,7 +405,7 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
             </h3>
 
             {selectedInvestorId && INVESTOR_BY_ID[selectedInvestorId] && (
-              <div className="mt-3 rounded-xl border border-cyan-500/35 bg-cyan-500/10 p-3.5 text-sm leading-relaxed text-cyan-100">
+              <div className="mt-3 rounded-xl border border-cyan-200 bg-cyan-50/70 p-3.5 text-sm leading-relaxed text-cyan-950 dark:border-cyan-500/35 dark:bg-cyan-500/10 dark:text-cyan-100">
                 {INVESTOR_BY_ID[selectedInvestorId].strategySummary}
               </div>
             )}
@@ -398,11 +420,11 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                   <div
                     key={edge.id}
                     onClick={() => onSelectCompany(tgt.id)}
-                    className="cursor-pointer rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 transition hover:border-cyan-500/50 hover:bg-slate-800/80"
+                    className="cursor-pointer rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 transition hover:border-cyan-500 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-cyan-500/50 dark:hover:bg-slate-800/80"
                   >
                     <div className="flex items-center justify-between gap-2 text-sm">
-                      <div className="flex flex-wrap items-center gap-1.5 font-bold text-white">
-                        <span className="text-cyan-300">{inv?.nameKo}</span>
+                      <div className="flex flex-wrap items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+                        <span className="text-cyan-700 dark:text-cyan-300">{inv?.nameKo}</span>
                         <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                         <span>{tgt.nameKo}</span>
                       </div>
@@ -410,12 +432,14 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                         {sm.shortKo}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex items-center justify-between font-mono text-xs text-amber-300">
+                    <div className="mt-1.5 flex items-center justify-between font-mono text-xs text-amber-700 dark:text-amber-300">
                       <span>{edge.roundInfo}</span>
-                      <span className="text-slate-400">{edge.year}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{edge.year}</span>
                     </div>
                     {density === 'expert' && (
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{edge.significance}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {edge.significance}
+                      </p>
                     )}
                   </div>
                 );
@@ -425,20 +449,22 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
         </div>
       ) : (
         /* Co-Investor Heatmap Matrix */
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120] p-5">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#0B1120]">
           <div className="mb-4">
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               빅테크 · 완성차 · 국유펀드 교차 투자 히트맵 (2곳 이상 공동 투자 핵심 기업)
             </h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
               어느 스타트업에 중국 자본이 중복 집중되었는지 한눈에 파악합니다. 기업명 클릭 시 도시에가 열립니다.
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800 text-xs text-slate-300">
-                  <th className="sticky left-0 z-10 bg-[#0B1120] py-3 pr-4">피투자 기업 (중복수)</th>
+                <tr className="border-b border-slate-200 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <th className="sticky left-0 z-10 bg-white py-3 pr-4 dark:bg-[#0B1120]">
+                    피투자 기업 (중복수)
+                  </th>
                   {matrixData.majorInvestors.map((inv) => (
                     <th key={inv.id} className="px-2 py-3 text-center font-semibold">
                       <div className="mx-auto max-w-[76px] leading-tight">
@@ -448,22 +474,24 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                 {matrixData.topTargets.map((target) => {
                   const sm = SECTOR_META[target.sector];
                   const activeEdges = INVESTMENT_EDGES.filter(
                     (e) => e.targetCompanyId === target.id && e.relationshipType !== 'divested',
                   );
                   return (
-                    <tr key={target.id} className="hover:bg-slate-800/40">
-                      <td className="sticky left-0 z-10 bg-[#0B1120] py-3 pr-4">
+                    <tr key={target.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="sticky left-0 z-10 bg-white py-3 pr-4 dark:bg-[#0B1120]">
                         <button
                           onClick={() => onSelectCompany(target.id)}
-                          className="flex items-center gap-2 text-left hover:text-cyan-300"
+                          className="flex items-center gap-2 text-left hover:text-cyan-700 dark:hover:text-cyan-300"
                         >
                           <span className={`h-2.5 w-2.5 rounded-full ${sm.dotClass}`} />
-                          <span className="font-bold text-white">{target.nameKo}</span>
-                          <span className="font-mono text-xs text-cyan-400">
+                          <span className="font-bold text-slate-900 dark:text-white">
+                            {target.nameKo}
+                          </span>
+                          <span className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
                             ({activeEdges.length})
                           </span>
                         </button>
@@ -477,14 +505,14 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
                                 title={`${inv.nameKo} → ${target.nameKo}: ${match.roundInfo} (${match.year})`}
                                 className={`inline-flex h-7 w-7 items-center justify-center rounded-md font-mono text-xs font-bold ${
                                   match.relationshipType === 'lead'
-                                    ? 'bg-cyan-500/30 text-cyan-200 ring-1 ring-cyan-400/60'
-                                    : 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40'
+                                    ? 'bg-cyan-100 text-cyan-800 ring-1 ring-cyan-400 dark:bg-cyan-500/30 dark:text-cyan-200 dark:ring-cyan-400/60'
+                                    : 'bg-emerald-100 text-emerald-800 ring-1 ring-emerald-400/70 dark:bg-emerald-500/20 dark:text-emerald-300 dark:ring-emerald-500/40'
                                 }`}
                               >
                                 {match.relationshipType === 'lead' ? '★' : '●'}
                               </span>
                             ) : (
-                              <span className="text-slate-700">·</span>
+                              <span className="text-slate-300 dark:text-slate-700">·</span>
                             )}
                           </td>
                         );
@@ -495,15 +523,15 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
               </tbody>
             </table>
           </div>
-          <div className="mt-4 flex items-center gap-5 text-xs text-slate-300">
+          <div className="mt-4 flex items-center gap-5 text-xs text-slate-600 dark:text-slate-300">
             <span className="flex items-center gap-2">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-cyan-500/30 text-xs text-cyan-200">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-cyan-100 text-xs text-cyan-800 dark:bg-cyan-500/30 dark:text-cyan-200">
                 ★
               </span>
               리드 투자 / 핵심 최대주주
             </span>
             <span className="flex items-center gap-2">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-emerald-500/20 text-xs text-emerald-300">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-emerald-100 text-xs text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                 ●
               </span>
               전략 지분 투자 참여
@@ -518,14 +546,16 @@ export const InvestmentNetworkView: React.FC<InvestmentNetworkViewProps> = ({
           <button
             key={ins.title}
             onClick={() => onSelectCompany(ins.companyId)}
-            className="rounded-xl border border-slate-800/90 bg-[#0B1120] p-5 text-left transition hover:border-cyan-500/50 hover:bg-[#0F182D]"
+            className="rounded-xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:border-cyan-500 hover:shadow-md dark:border-slate-800/90 dark:bg-[#0B1120] dark:hover:border-cyan-500/50 dark:hover:bg-[#0F182D]"
           >
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-amber-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-amber-700 dark:text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
               {ins.badge}
             </div>
-            <h4 className="mt-2 text-base font-bold text-white">{ins.title}</h4>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{ins.body}</p>
+            <h4 className="mt-2 text-base font-bold text-slate-900 dark:text-white">{ins.title}</h4>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {ins.body}
+            </p>
           </button>
         ))}
       </div>

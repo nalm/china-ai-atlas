@@ -106,37 +106,37 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
       {/* Hero Telemetry Ribbon */}
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
         <KpiCard
-          icon={<Building2 className="h-4 w-4 text-cyan-400" />}
+          icon={<Building2 className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />}
           label="수록 기업 · 계열사"
           value={`${kpis.total}개`}
           sub="5대 산업 축 전수"
         />
         <KpiCard
-          icon={<TrendingUp className="h-4 w-4 text-emerald-400" />}
+          icon={<TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />}
           label="2025–2026 신규 IPO"
           value={`${kpis.ipo2026}개사`}
           sub="HKEX · STAR 러시"
         />
         <KpiCard
-          icon={<Cpu className="h-4 w-4 text-amber-400" />}
+          icon={<Cpu className="h-4 w-4 text-amber-600 dark:text-amber-400" />}
           label="피지컬 AI 진영"
           value={`${kpis.physicalCount}개사`}
           sub="휴머노이드 · 자율주행"
         />
         <KpiCard
-          icon={<Cpu className="h-4 w-4 text-rose-400" />}
+          icon={<Cpu className="h-4 w-4 text-rose-600 dark:text-rose-400" />}
           label="AI 반도체 · 인프라"
           value={`${kpis.chipCount}개사`}
           sub="GPU 4소룡 · 파운드리"
         />
         <KpiCard
-          icon={<Users className="h-4 w-4 text-violet-400" />}
+          icon={<Users className="h-4 w-4 text-violet-600 dark:text-violet-400" />}
           label="핵심 인물 계보"
           value={`${kpis.peopleCount}명`}
           sub="학력 · 경력 · 사관학교"
         />
         <KpiCard
-          icon={<Network className="h-4 w-4 text-sky-400" />}
+          icon={<Network className="h-4 w-4 text-sky-600 dark:text-sky-400" />}
           label="상호투자 링크"
           value={`${kpis.edgesCount}건`}
           sub="빅테크·완성차·대펀드"
@@ -144,7 +144,7 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
       </div>
 
       {/* Control & Filter Panel */}
-      <div className="rounded-2xl border border-slate-800/90 bg-[#0B1120]/95 p-4 sm:p-5 shadow-lg">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800/90 dark:bg-[#0B1120]/95 dark:shadow-lg">
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           {/* Sector Pills */}
           <div className="flex flex-wrap items-center gap-2">
@@ -152,8 +152,8 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
               onClick={() => setSectorFilter('all')}
               className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition ${
                 sectorFilter === 'all'
-                  ? 'border-cyan-500/50 bg-cyan-500/18 text-cyan-200'
-                  : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+                  ? 'border-cyan-500 bg-cyan-50 text-cyan-800 dark:border-cyan-500/50 dark:bg-cyan-500/18 dark:text-cyan-200'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white'
               }`}
             >
               전체 ({ALL_COMPANIES.length})
@@ -169,7 +169,7 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                     active
                       ? `${sm.borderClass} ${sm.bgClass} ${sm.textClass}`
-                      : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white'
                   }`}
                 >
                   <span className={`h-2.5 w-2.5 rounded-full ${sm.dotClass}`} />
@@ -188,14 +188,14 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="지형도 내 빠른 필터..."
-                className="w-full rounded-lg border border-slate-700/90 bg-slate-950/90 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-400 outline-none focus:border-cyan-500/60"
+                className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-cyan-500 focus:bg-white dark:border-slate-700/90 dark:bg-slate-950/90 dark:text-white dark:focus:border-cyan-500/60"
               />
             </div>
 
             <select
               value={listingFilter}
               onChange={(e) => setListingFilter(e.target.value as ListingStatus | 'all')}
-              className="rounded-lg border border-slate-700/90 bg-slate-950/90 px-3 py-2 text-sm text-slate-200 outline-none focus:border-cyan-500/60"
+              className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none focus:border-cyan-500 dark:border-slate-700/90 dark:bg-slate-950/90 dark:text-slate-200 dark:focus:border-cyan-500/60"
               aria-label="상장 상태 필터"
             >
               <option value="all">모든 상장 상태</option>
@@ -211,20 +211,22 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                   prev === 'valuation' ? 'founded' : prev === 'founded' ? 'name' : 'valuation',
                 )
               }
-              className="flex items-center gap-1.5 rounded-lg border border-slate-700/90 bg-slate-950/90 px-3 py-2 text-sm font-medium text-slate-200 hover:border-slate-600 hover:text-white"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-white dark:border-slate-700/90 dark:bg-slate-950/90 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white"
               title="정렬 기준 전환"
             >
-              <ArrowUpDown className="h-4 w-4 text-cyan-400" />
+              <ArrowUpDown className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
               <span>
                 {sortBy === 'valuation' ? '가치순' : sortBy === 'founded' ? '최신설립순' : '가나다순'}
               </span>
             </button>
 
-            <div className="flex items-center rounded-lg border border-slate-700/90 bg-slate-950 p-1">
+            <div className="flex items-center rounded-lg border border-slate-300 bg-slate-100 p-1 dark:border-slate-700/90 dark:bg-slate-950">
               <button
                 onClick={() => setViewMode('board')}
                 className={`rounded-md p-1.5 transition ${
-                  viewMode === 'board' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+                  viewMode === 'board'
+                    ? 'bg-white text-cyan-700 shadow-xs dark:bg-slate-800 dark:text-cyan-300'
+                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
                 title="섹터별 전략 보드"
               >
@@ -233,7 +235,9 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
               <button
                 onClick={() => setViewMode('grid')}
                 className={`rounded-md p-1.5 transition ${
-                  viewMode === 'grid' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+                  viewMode === 'grid'
+                    ? 'bg-white text-cyan-700 shadow-xs dark:bg-slate-800 dark:text-cyan-300'
+                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
                 title="상세 카드 그리드"
               >
@@ -242,7 +246,9 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
               <button
                 onClick={() => setViewMode('table')}
                 className={`rounded-md p-1.5 transition ${
-                  viewMode === 'table' ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+                  viewMode === 'table'
+                    ? 'bg-white text-cyan-700 shadow-xs dark:bg-slate-800 dark:text-cyan-300'
+                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
                 title="데이터 테이블"
               >
@@ -253,9 +259,9 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
         </div>
 
         {/* Special Cluster Quick Tags */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3.5">
-          <span className="mr-1 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-            <Filter className="h-3.5 w-3.5 text-cyan-400" />
+        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3.5 dark:border-slate-800/80">
+          <span className="mr-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <Filter className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
             핵심 테마:
           </span>
           {SPECIAL_CLUSTERS.map((tag) => {
@@ -266,8 +272,8 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                 onClick={() => setTagFilter(active ? null : tag)}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                   active
-                    ? 'border-amber-400/60 bg-amber-500/20 font-semibold text-amber-200'
-                    : 'border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-slate-600 hover:text-white'
+                    ? 'border-amber-400 bg-amber-50 font-semibold text-amber-800 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-950 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white'
                 }`}
               >
                 #{tag}
@@ -282,7 +288,7 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                 setListingFilter('all');
                 setSearchText('');
               }}
-              className="ml-auto text-xs font-medium text-cyan-300 hover:underline"
+              className="ml-auto text-xs font-semibold text-cyan-700 hover:underline dark:text-cyan-300"
             >
               필터 초기화 ({filtered.length}개 표시)
             </button>
@@ -292,7 +298,7 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
 
       {/* Main Content Area */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-[#0B1120] py-16 text-center text-base text-slate-300">
+        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-base text-slate-600 dark:border-slate-800 dark:bg-[#0B1120] dark:text-slate-300">
           조건에 맞는 기업이 없습니다. 필터를 완화해 보세요.
         </div>
       ) : viewMode === 'board' ? (
@@ -303,10 +309,10 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
             return (
               <section
                 key={sec}
-                className="flex flex-col rounded-2xl border border-slate-800/90 bg-[#0A101E]/95 shadow-lg"
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white/95 shadow-sm dark:border-slate-800/90 dark:bg-[#0A101E]/95 dark:shadow-lg"
               >
                 <div
-                  className="flex items-center justify-between border-b border-slate-800/90 px-4 py-3.5"
+                  className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-800/90"
                   style={{
                     borderTop: `3px solid ${sm.hex}`,
                     borderTopLeftRadius: '1rem',
@@ -315,9 +321,11 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                 >
                   <div className="flex items-center gap-2.5">
                     <span className={`h-3 w-3 rounded-full ${sm.dotClass}`} />
-                    <h2 className="text-base font-bold text-white">{sm.labelKo}</h2>
+                    <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                      {sm.labelKo}
+                    </h2>
                   </div>
-                  <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-300">
+                  <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-900 dark:text-slate-300">
                     {items.length}개사
                   </span>
                 </div>
@@ -348,10 +356,10 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120]">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#0B1120]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-800 bg-slate-900/90 text-xs font-semibold uppercase tracking-wider text-slate-300">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300">
                 <tr>
                   <th className="px-4 py-3.5">기업명</th>
                   <th className="px-3 py-3.5">섹터</th>
@@ -362,7 +370,7 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                   <th className="px-3 py-3.5">미국 경쟁사</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/70">
                 {filtered.map((c) => {
                   const sm = SECTOR_META[c.sector];
                   const lm = LISTING_META[c.listingStatus];
@@ -370,11 +378,13 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                     <tr
                       key={c.id}
                       onClick={() => onSelectCompany(c.id)}
-                      className="cursor-pointer transition hover:bg-slate-800/50"
+                      className="cursor-pointer transition hover:bg-slate-50 dark:hover:bg-slate-800/50"
                     >
                       <td className="px-4 py-3.5">
-                        <div className="text-[15px] font-bold text-white">{c.nameKo}</div>
-                        <div className="font-mono text-xs text-slate-400">
+                        <div className="text-[15px] font-bold text-slate-900 dark:text-white">
+                          {c.nameKo}
+                        </div>
+                        <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
                           {c.nameEn} · {c.nameZh}
                         </div>
                       </td>
@@ -383,19 +393,19 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                           {sm.shortKo}
                         </span>
                       </td>
-                      <td className="px-3 py-3.5 text-slate-200">{c.hqCity}</td>
+                      <td className="px-3 py-3.5 text-slate-700 dark:text-slate-200">{c.hqCity}</td>
                       <td className="px-3 py-3.5">
                         <span className={`rounded border px-2 py-0.5 text-xs font-medium ${lm.badgeClass}`}>
                           {c.ticker ? c.ticker.split(' ')[0] : lm.labelKo}
                         </span>
                       </td>
-                      <td className="px-3 py-3.5 font-mono text-xs font-semibold text-cyan-300">
+                      <td className="px-3 py-3.5 font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-300">
                         {c.valuationDisplay}
                       </td>
-                      <td className="max-w-xs truncate px-3 py-3.5 text-slate-200">
+                      <td className="max-w-xs truncate px-3 py-3.5 text-slate-700 dark:text-slate-200">
                         {c.flagshipProducts.slice(0, 2).join(', ')}
                       </td>
-                      <td className="px-3 py-3.5 font-mono text-xs font-semibold uppercase text-rose-300">
+                      <td className="px-3 py-3.5 font-mono text-xs font-semibold uppercase text-rose-700 dark:text-rose-300">
                         {c.usBenchmarks.join(' / ')}
                       </td>
                     </tr>
@@ -416,13 +426,15 @@ const KpiCard: React.FC<{
   value: string;
   sub: string;
 }> = ({ icon, label, value, sub }) => (
-  <div className="rounded-xl border border-slate-800/90 bg-[#0B1120]/95 p-4 shadow-sm">
+  <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800/90 dark:bg-[#0B1120]/95 dark:shadow-sm">
     <div className="flex items-center justify-between">
-      <span className="text-xs font-semibold text-slate-300">{label}</span>
+      <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{label}</span>
       {icon}
     </div>
-    <div className="mt-2 font-mono text-2xl font-extrabold text-white">{value}</div>
-    <div className="mt-1 text-xs text-slate-400">{sub}</div>
+    <div className="mt-2 font-mono text-2xl font-extrabold text-slate-900 dark:text-white">
+      {value}
+    </div>
+    <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{sub}</div>
   </div>
 );
 
@@ -435,14 +447,14 @@ const BoardCompanyCard: React.FC<{
   return (
     <button
       onClick={onClick}
-      className="group w-full rounded-xl border border-slate-800/90 bg-[#0E1629]/95 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-500/50 hover:bg-[#131E36] hover:shadow-lg hover:shadow-cyan-950/30"
+      className="group w-full rounded-xl border border-slate-200/90 bg-slate-50/75 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-500 hover:bg-white hover:shadow-md dark:border-slate-800/90 dark:bg-[#0E1629]/95 dark:hover:border-cyan-500/50 dark:hover:bg-[#131E36] dark:hover:shadow-cyan-950/30"
     >
       <div className="flex items-start justify-between gap-2.5">
         <div className="min-w-0">
-          <div className="truncate text-[15px] font-bold text-white group-hover:text-cyan-200">
+          <div className="truncate text-[15px] font-bold text-slate-900 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-200">
             {company.nameKo}
           </div>
-          <div className="mt-0.5 truncate font-mono text-xs text-slate-400">
+          <div className="mt-0.5 truncate font-mono text-xs text-slate-500 dark:text-slate-400">
             {company.nameEn}
           </div>
         </div>
@@ -452,11 +464,13 @@ const BoardCompanyCard: React.FC<{
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs">
-        <span className="truncate font-semibold text-cyan-300">{company.valuationDisplay}</span>
-        <span className="shrink-0 text-slate-400">{company.hqCity}</span>
+        <span className="truncate font-semibold text-cyan-700 dark:text-cyan-300">
+          {company.valuationDisplay}
+        </span>
+        <span className="shrink-0 text-slate-500 dark:text-slate-400">{company.hqCity}</span>
       </div>
 
-      <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-slate-200">
+      <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
         {density === 'beginner' ? company.summaryBeginner : company.summaryExpert}
       </p>
 
@@ -465,7 +479,7 @@ const BoardCompanyCard: React.FC<{
           {company.flagshipProducts.slice(0, 2).map((p) => (
             <span
               key={p}
-              className="max-w-full truncate rounded-md border border-slate-700/70 bg-slate-900/90 px-2 py-0.5 text-xs text-slate-200"
+              className="max-w-full truncate rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-700 dark:border-slate-700/70 dark:bg-slate-900/90 dark:text-slate-200"
             >
               {p}
             </span>
@@ -486,7 +500,7 @@ const GridCompanyCard: React.FC<{
   return (
     <button
       onClick={onClick}
-      className="group flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0B1120] p-5 text-left transition hover:-translate-y-0.5 hover:border-cyan-500/50 hover:bg-[#10192F]"
+      className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md dark:border-slate-800/90 dark:bg-[#0B1120] dark:hover:border-cyan-500/50 dark:hover:bg-[#10192F]"
     >
       <div>
         <div className="flex items-center justify-between gap-2">
@@ -498,24 +512,26 @@ const GridCompanyCard: React.FC<{
           </span>
         </div>
 
-        <h3 className="mt-3 text-lg font-bold text-white group-hover:text-cyan-200">
+        <h3 className="mt-3 text-lg font-bold text-slate-900 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-200">
           {company.nameKo}
         </h3>
-        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
+        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
           <span className="font-mono">{company.nameEn}</span>
           <span>·</span>
           <span>{company.hqCity}</span>
         </div>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-200">
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
           {density === 'beginner' ? company.summaryBeginner : company.summaryExpert}
         </p>
       </div>
 
-      <div className="mt-4 border-t border-slate-800/80 pt-3.5">
+      <div className="mt-4 border-t border-slate-200 pt-3.5 dark:border-slate-800/80">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-mono font-semibold text-cyan-300">{company.valuationDisplay}</span>
-          <span className="font-mono font-semibold uppercase text-rose-300">
+          <span className="font-mono font-semibold text-cyan-700 dark:text-cyan-300">
+            {company.valuationDisplay}
+          </span>
+          <span className="font-mono font-semibold uppercase text-rose-700 dark:text-rose-300">
             vs {company.usBenchmarks.slice(0, 2).join(', ')}
           </span>
         </div>
@@ -523,7 +539,7 @@ const GridCompanyCard: React.FC<{
           {company.flagshipProducts.slice(0, 3).map((prod) => (
             <span
               key={prod}
-              className="truncate rounded-md bg-slate-900 px-2.5 py-1 text-xs text-slate-300"
+              className="truncate rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300"
             >
               {prod}
             </span>

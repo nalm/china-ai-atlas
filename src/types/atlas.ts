@@ -33,6 +33,8 @@ export type ListingStatus =
 
 export type DensityMode = 'beginner' | 'expert';
 
+export type ThemeMode = 'light' | 'dark';
+
 export type ActiveTab =
   | 'landscape'
   | 'groups'
@@ -210,47 +212,47 @@ export const SECTOR_META: Record<
   bigtech: {
     labelKo: '빅테크 모그룹',
     shortKo: '빅테크',
-    hex: '#06B6D4',
-    bgClass: 'bg-cyan-500/12',
-    textClass: 'text-cyan-300',
-    borderClass: 'border-cyan-500/35',
-    dotClass: 'bg-cyan-400',
+    hex: '#0891B2',
+    bgClass: 'bg-cyan-50 dark:bg-cyan-500/12',
+    textClass: 'text-cyan-800 dark:text-cyan-300',
+    borderClass: 'border-cyan-200 dark:border-cyan-500/35',
+    dotClass: 'bg-cyan-500 dark:bg-cyan-400',
   },
   llm: {
     labelKo: 'LLM · 생성형 AI',
     shortKo: 'LLM/GenAI',
-    hex: '#8B5CF6',
-    bgClass: 'bg-violet-500/12',
-    textClass: 'text-violet-300',
-    borderClass: 'border-violet-500/35',
-    dotClass: 'bg-violet-400',
+    hex: '#7C3AED',
+    bgClass: 'bg-violet-50 dark:bg-violet-500/12',
+    textClass: 'text-violet-800 dark:text-violet-300',
+    borderClass: 'border-violet-200 dark:border-violet-500/35',
+    dotClass: 'bg-violet-500 dark:bg-violet-400',
   },
   physical_robotics: {
     labelKo: '피지컬 AI · 로봇',
     shortKo: '로봇/임바디드',
-    hex: '#F59E0B',
-    bgClass: 'bg-amber-500/12',
-    textClass: 'text-amber-300',
-    borderClass: 'border-amber-500/35',
-    dotClass: 'bg-amber-400',
+    hex: '#D97706',
+    bgClass: 'bg-amber-50 dark:bg-amber-500/12',
+    textClass: 'text-amber-800 dark:text-amber-300',
+    borderClass: 'border-amber-200 dark:border-amber-500/35',
+    dotClass: 'bg-amber-500 dark:bg-amber-400',
   },
   physical_auto: {
     labelKo: '자율주행 · 스마트 EV',
     shortKo: '자율주행/EV',
-    hex: '#10B981',
-    bgClass: 'bg-emerald-500/12',
-    textClass: 'text-emerald-300',
-    borderClass: 'border-emerald-500/35',
-    dotClass: 'bg-emerald-400',
+    hex: '#059669',
+    bgClass: 'bg-emerald-50 dark:bg-emerald-500/12',
+    textClass: 'text-emerald-800 dark:text-emerald-300',
+    borderClass: 'border-emerald-200 dark:border-emerald-500/35',
+    dotClass: 'bg-emerald-500 dark:bg-emerald-400',
   },
   chips: {
     labelKo: 'AI 반도체 · 인프라',
     shortKo: 'AI 반도체',
-    hex: '#F43F5E',
-    bgClass: 'bg-rose-500/12',
-    textClass: 'text-rose-300',
-    borderClass: 'border-rose-500/35',
-    dotClass: 'bg-rose-400',
+    hex: '#E11D48',
+    bgClass: 'bg-rose-50 dark:bg-rose-500/12',
+    textClass: 'text-rose-800 dark:text-rose-300',
+    borderClass: 'border-rose-200 dark:border-rose-500/35',
+    dotClass: 'bg-rose-500 dark:bg-rose-400',
   },
 };
 
@@ -260,22 +262,22 @@ export const LISTING_META: Record<
 > = {
   listed: {
     labelKo: '상장사',
-    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/35',
   },
   'pre-ipo': {
     labelKo: 'IPO 추진',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/35',
   },
   private: {
     labelKo: '비상장',
-    badgeClass: 'bg-slate-500/15 text-slate-300 border-slate-500/35',
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-500/15 dark:text-slate-300 dark:border-slate-500/35',
   },
   subsidiary: {
     labelKo: '핵심 계열사',
-    badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+    badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/35',
   },
   acquired: {
     labelKo: '인수/편입',
-    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/35',
+    badgeClass: 'bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-500/15 dark:text-purple-300 dark:border-purple-500/35',
   },
 };
