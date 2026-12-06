@@ -302,10 +302,17 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
           조건에 맞는 기업이 없습니다. 필터를 완화해 보세요.
         </div>
       ) : viewMode === 'board' ? (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          className={
+            sectorFilter === 'all'
+              ? 'grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3'
+              : 'grid grid-cols-1 gap-5'
+          }
+        >
           {SECTORS.filter((s) => sectorFilter === 'all' || sectorFilter === s).map((sec) => {
             const sm = SECTOR_META[sec];
             const items = filtered.filter((c) => c.sector === sec);
+            const isSingleSector = sectorFilter !== 'all';
             return (
               <section
                 key={sec}
@@ -330,7 +337,13 @@ export const LandscapeView: React.FC<LandscapeViewProps> = ({
                   </span>
                 </div>
 
-                <div className="flex-1 space-y-2.5 p-3.5">
+                <div
+                  className={
+                    isSingleSector
+                      ? 'grid flex-1 grid-cols-1 gap-3.5 p-4 md:grid-cols-2 xl:grid-cols-3'
+                      : 'flex-1 space-y-2.5 p-3.5'
+                  }
+                >
                   {items.map((c) => (
                     <BoardCompanyCard
                       key={c.id}
@@ -447,32 +460,34 @@ const BoardCompanyCard: React.FC<{
   return (
     <button
       onClick={onClick}
-      className="group w-full rounded-xl border border-slate-200/90 bg-slate-50/75 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-500 hover:bg-white hover:shadow-md dark:border-slate-800/90 dark:bg-[#0E1629]/95 dark:hover:border-cyan-500/50 dark:hover:bg-[#131E36] dark:hover:shadow-cyan-950/30"
+      className="group flex h-full w-full flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/75 p-3.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-500 hover:bg-white hover:shadow-md dark:border-slate-800/90 dark:bg-[#0E1629]/95 dark:hover:border-cyan-500/50 dark:hover:bg-[#131E36] dark:hover:shadow-cyan-950/30"
     >
-      <div className="flex items-start justify-between gap-2.5">
-        <div className="min-w-0">
-          <div className="truncate text-[15px] font-bold text-slate-900 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-200">
-            {company.nameKo}
+      <div className="w-full">
+        <div className="flex items-start justify-between gap-2.5">
+          <div className="min-w-0">
+            <div className="truncate text-[15px] font-bold text-slate-900 group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-200">
+              {company.nameKo}
+            </div>
+            <div className="mt-0.5 truncate font-mono text-xs text-slate-500 dark:text-slate-400">
+              {company.nameEn}
+            </div>
           </div>
-          <div className="mt-0.5 truncate font-mono text-xs text-slate-500 dark:text-slate-400">
-            {company.nameEn}
-          </div>
+          <span className={`shrink-0 rounded border px-2 py-0.5 text-xs font-semibold ${lm.badgeClass}`}>
+            {company.listingStatus === 'listed' ? '상장' : lm.labelKo}
+          </span>
         </div>
-        <span className={`shrink-0 rounded border px-2 py-0.5 text-xs font-semibold ${lm.badgeClass}`}>
-          {company.listingStatus === 'listed' ? '상장' : lm.labelKo}
-        </span>
-      </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs">
-        <span className="truncate font-semibold text-cyan-700 dark:text-cyan-300">
-          {company.valuationDisplay}
-        </span>
-        <span className="shrink-0 text-slate-500 dark:text-slate-400">{company.hqCity}</span>
-      </div>
+        <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs">
+          <span className="truncate font-semibold text-cyan-700 dark:text-cyan-300">
+            {company.valuationDisplay}
+          </span>
+          <span className="shrink-0 text-slate-500 dark:text-slate-400">{company.hqCity}</span>
+        </div>
 
-      <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
-        {density === 'beginner' ? company.summaryBeginner : company.summaryExpert}
-      </p>
+        <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
+          {density === 'beginner' ? company.summaryBeginner : company.summaryExpert}
+        </p>
+      </div>
 
       {density === 'expert' && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
